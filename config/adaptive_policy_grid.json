@@ -1,0 +1,68 @@
+{
+  "schema_id": "adaptive_policy_grid.v1",
+  "generation": 1,
+  "description": "Multi-dimensional configuration grid for continuously variable PACER controllers across model, harness, and hybrid execution modes.",
+  "axes": {
+    "max_passes": {
+      "kind": "integer_range",
+      "low": 1,
+      "high": 12,
+      "default": 6
+    },
+    "expert_pool_size": {
+      "kind": "integer_range",
+      "low": 2,
+      "high": 16,
+      "default": 8
+    },
+    "top_k_experts": {
+      "kind": "integer_range",
+      "low": 1,
+      "high": 4,
+      "default": 2
+    },
+    "stop_confidence_threshold": {
+      "kind": "float_range",
+      "low": 0.5,
+      "high": 0.99,
+      "default": 0.85
+    },
+    "drift_reset_threshold": {
+      "kind": "float_range",
+      "low": 0.1,
+      "high": 0.9,
+      "default": 0.35
+    },
+    "local_memory_slots": {
+      "kind": "integer_range",
+      "low": 2,
+      "high": 32,
+      "default": 8
+    },
+    "global_memory_slots": {
+      "kind": "integer_range",
+      "low": 4,
+      "high": 64,
+      "default": 16
+    },
+    "compute_budget_units": {
+      "kind": "float_range",
+      "low": 1.0,
+      "high": 100.0,
+      "default": 12.0
+    },
+    "require_independent_checker": {
+      "kind": "boolean",
+      "default": true
+    },
+    "adaptation_mode": {
+      "kind": "choice",
+      "choices": ["model", "harness", "hybrid"],
+      "default": "hybrid"
+    }
+  },
+  "constraints": [
+    "top_k_experts <= expert_pool_size",
+    "local_memory_slots <= global_memory_slots"
+  ]
+}

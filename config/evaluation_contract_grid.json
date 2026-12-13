@@ -1,0 +1,65 @@
+{
+  "schema_id": "evaluation_contract_grid.v1",
+  "generation": 1,
+  "description": "Declarative configuration grid for multi-axis investigative evaluation, equal-weight group aggregation, matched random draws, and record-order sensitivity verification.",
+  "axes": {
+    "draw_count": {
+      "kind": "integer_range",
+      "low": 1,
+      "high": 20,
+      "default": 5
+    },
+    "items_per_draw": {
+      "kind": "integer_range",
+      "low": 1,
+      "high": 500,
+      "default": 12
+    },
+    "default_random_seed": {
+      "kind": "integer_range",
+      "low": 1,
+      "high": 99999999,
+      "default": 20261212
+    },
+    "min_order_permutations": {
+      "kind": "integer_range",
+      "low": 2,
+      "high": 24,
+      "default": 6
+    },
+    "full_credit_score": {
+      "kind": "float_range",
+      "low": 1.0,
+      "high": 10.0,
+      "default": 2.0
+    },
+    "order_variance_alert_threshold": {
+      "kind": "float_range",
+      "low": 0.05,
+      "high": 0.5,
+      "default": 0.15
+    },
+    "scoring_axes": {
+      "kind": "choice",
+      "choices": [
+        ["investigative_process", "evidentiary_judgment", "decision_support"]
+      ],
+      "default": ["investigative_process", "evidentiary_judgment", "decision_support"]
+    },
+    "public_split_percent": {
+      "kind": "integer_range",
+      "low": 10,
+      "high": 50,
+      "default": 30
+    },
+    "private_split_percent": {
+      "kind": "integer_range",
+      "low": 50,
+      "high": 90,
+      "default": 70
+    }
+  },
+  "constraints": [
+    "public_split_percent + private_split_percent == 100"
+  ]
+}

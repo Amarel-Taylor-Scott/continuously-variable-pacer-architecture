@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "continuously-variable-pacer-architecture"
+version = "0.1.0"
+description = "Reference architecture, grid-governed controllers, and multi-axis evaluation contract for continuously variable PACER (model, harness, hybrid) and PIU-Bench."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "Taylor Amarel"}]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
