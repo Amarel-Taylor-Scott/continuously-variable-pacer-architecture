@@ -17,7 +17,9 @@ Continuously variable **PACER** (**Profile, Adapt, Compute, Evaluate, Re-profile
 
 - **Teleion Fabric & Eranos for Good ([Meta Global AI Developer Hackathon showcase](https://cerebralvalley.ai/e/meta-ai-developer-hackathon/hackathon/gallery/4607)):** A flexible fabric of self-reconfiguring OmniNodes that adapts execution strategy per task, stores verified artifacts for reuse, recovers crashed long runs, and pairs worker agents with independent checker agents.
 - **PLE multi-step engineering harnesses:** Applied PACER's continuously variable harness routing, pinned-brief re-reading, deterministic container checks, and maker-checker auditing to complex multi-step engineering evaluation workflows. All private competition items, prompts, and unreleased scores remain strictly excluded from this public repository.
+- **Loop Engine, Baltor, and TAEDRI ([Baltor](https://baltor.ai/) · [TAEDRI Report](https://papers.tayloramarel.com/With_and_Without_Baltor_Ollama_Cloud_Evaluations_and_TAEDRI_2026.pdf)):** Companion Teleion Fabric engine providers supplying durable loop programming, managed atomic work queues, reactive fenced scheduling, content-addressed stores, immutable task capsules, typed graph composition, and 8-dimension anti-benchmaxing evaluation. Archival harness studies and component tests stay separate from PIU-Bench's brand-new benchmark tasks.
 - **Harbor container hygiene ([Harbor Audit Shield](https://github.com/Amarel-Taylor-Scott/harbor-audit-shield)):** Static pre-flight task-package auditing built for Harbor evaluation containers.
+- **Executed Kaggle audit notebook ([PACER & PIU-Bench Verification Audit](https://www.kaggle.com/code/taylorsamarel/pacer-and-piu-bench-verification-harness-audit)):** Reproduces published distractor, abstention, and DueCare findings alongside offline scoring-contract unit checks.
 
 ## 3. Published Empirical Findings & Honest Scope
 
