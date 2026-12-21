@@ -48,6 +48,17 @@ def resolve_grid_cell(grid_path: Path, overrides: dict[str, Any] | None = None) 
     if "local_memory_slots" in resolved and "global_memory_slots" in resolved:
         if resolved["local_memory_slots"] > resolved["global_memory_slots"]:
             resolved["local_memory_slots"] = resolved["global_memory_slots"]
+    for lower_key, upper_key in (
+        ("r0_max_passes", "r1_max_passes"),
+        ("r1_max_passes", "r2_max_passes"),
+        ("r2_max_passes", "r3_max_passes"),
+        ("conflict_mid_threshold", "conflict_high_threshold"),
+        ("delta_halt_threshold", "delta_nonconvergent_threshold"),
+        ("missing_capability_verify_threshold", "missing_capability_reconcile_threshold"),
+    ):
+        if lower_key in resolved and upper_key in resolved:
+            if resolved[lower_key] > resolved[upper_key]:
+                resolved[lower_key] = resolved[upper_key]
 
     canonical = json.dumps(
         {

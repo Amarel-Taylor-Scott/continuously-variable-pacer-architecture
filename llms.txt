@@ -1,0 +1,24 @@
+# continuously-variable-pacer-architecture (MIT Reference Controllers & Dual-PACER Simulator)
+
+> Pure-stdlib Python 3.10+ reference implementation for Continuously Variable PACER and Dual-PACER (In-Model Prelude-Gated Recurrence R0..R3 + In-Harness 4-Regime Cost/Confidence Router H-R0..H-R3), featuring 0-100 analog confidence calibration (70.0 default usable floor), Cost-per-Accepted-Task Pareto frontier evaluation, and multi-axis evaluation contracts.
+
+## Key Artifacts
+
+- [README.md](README.md): Architecture overview, Dual-PACER specification, published empirical ablations, and honest long-run evidence floors.
+- [SKILL.md](SKILL.md): Agent skill specification, Dual-PACER quickstart, and conformance guarantees.
+- [ATTRIBUTION_AND_PRIOR_ART.md](ATTRIBUTION_AND_PRIOR_ART.md): Clean-room originality declaration and foundational prior-art citations.
+- [config/dual_pacer_recursive_grid.json](config/dual_pacer_recursive_grid.json): Declarative NodeGrid governing R0..R3 recurrence, physical slice ratios, norm-growth caps, H-R0..H-R3 budgets, and 0-100 analog calibration.
+- [config/adaptive_policy_grid.json](config/adaptive_policy_grid.json): Base model, harness, and hybrid PACER policy grid.
+- [config/evaluation_contract_grid.json](config/evaluation_contract_grid.json): Multi-axis investigative evaluation, equal-weight group aggregation, and order-sensitivity grid.
+- [src/adaptive_loop/dual_pacer_recursive_router.py](src/adaptive_loop/dual_pacer_recursive_router.py): Dual-PACER Prelude-Gated Recurrence, 4-regime harness governor, Pareto frontier evaluator, and GridLedger lifecycle tracker.
+- [src/adaptive_loop/adaptive_controller.py](src/adaptive_loop/adaptive_controller.py): Reference adaptive PACER loop with pinned-brief drift resets and independent checker gating.
+- [src/adaptive_loop/scoring_contract.py](src/adaptive_loop/scoring_contract.py): Equal-weight 3-axis scoring, matched draws, and record-order permutation sensitivity.
+- [tests/test_dual_pacer_recursive_router.py](tests/test_dual_pacer_recursive_router.py): Unit tests covering R0..R3, H-R0..H-R3, 0-100 analog floor calibration, Pareto dominance, and GridLedger auto-expansion.
+- [tests/test_conformance_gates.py](tests/test_conformance_gates.py): Mechanical AST zero-magic-literal, domain-agnostic naming, and public documentation hygiene gates.
+- [LICENSE](LICENSE): MIT License.
+
+## Companion Open Resources
+
+- [PACER Architecture Overview](https://benchmarks.teleionlabs.com/pacer/): Public technical notes and verification reports.
+- [org-brain-generator](https://github.com/Amarel-Taylor-Scott/org-brain-generator): MIT Multi-Silo 0-100 Analog Org Brain generator and MCP server.
+- [0-100 Analog Confidence & Contention Grader](https://teleionlabs.com/grader): Continuous 0-100 epistemic confidence and contention evaluator.

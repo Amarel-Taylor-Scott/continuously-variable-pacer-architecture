@@ -1,0 +1,249 @@
+{
+  "schema_id": "dual_pacer_recursive_grid.v1",
+  "generation": 1,
+  "description": "Declarative configuration settings grid for Dual-PACER combining In-Model Prelude-Gated Recurrence (R0..R3) and In-Harness 4-Regime Cost/Confidence Routing (H-R0..H-R3) with continuous 0-100 analog confidence calibration.",
+  "lifecycle_stages": [
+    "represented",
+    "applicable",
+    "proposed",
+    "dispatched",
+    "evaluated",
+    "verified",
+    "promoted"
+  ],
+  "axes": {
+    "topology_variant": {
+      "kind": "choice",
+      "choices": ["aligned_8_12_4", "symmetric_6_12_6"],
+      "default": "aligned_8_12_4"
+    },
+    "routing_couple_mode": {
+      "kind": "choice",
+      "choices": ["static_single_pass", "uniform_recurrent", "in_model_only", "in_harness_only", "dual_pacer"],
+      "default": "dual_pacer"
+    },
+    "analog_scale_max": {
+      "kind": "float_range",
+      "low": 100.0,
+      "high": 100.0,
+      "default": 100.0
+    },
+    "usable_confidence_floor_0_100": {
+      "kind": "float_range",
+      "low": 50.0,
+      "high": 95.0,
+      "default": 70.0
+    },
+    "round_digits": {
+      "kind": "integer_range",
+      "low": 2,
+      "high": 6,
+      "default": 3
+    },
+    "numerical_epsilon": {
+      "kind": "float_range",
+      "low": 0.000001,
+      "high": 0.001,
+      "default": 0.000001
+    },
+    "r0_physical_slice_ratio": {
+      "kind": "choice",
+      "choices": [0.25, 0.5, 0.75, 1.0],
+      "default": 0.5
+    },
+    "r0_null_expert_discount": {
+      "kind": "float_range",
+      "low": 0.0,
+      "high": 0.6,
+      "default": 0.38
+    },
+    "r0_max_passes": {
+      "kind": "integer_range",
+      "low": 1,
+      "high": 2,
+      "default": 1
+    },
+    "r1_max_passes": {
+      "kind": "integer_range",
+      "low": 1,
+      "high": 3,
+      "default": 2
+    },
+    "r2_max_passes": {
+      "kind": "integer_range",
+      "low": 2,
+      "high": 6,
+      "default": 3
+    },
+    "r3_max_passes": {
+      "kind": "integer_range",
+      "low": 3,
+      "high": 8,
+      "default": 4
+    },
+    "r0_easy_score_threshold": {
+      "kind": "float_range",
+      "low": 0.5,
+      "high": 0.98,
+      "default": 0.78
+    },
+    "r0_entropy_ceiling": {
+      "kind": "float_range",
+      "low": 0.05,
+      "high": 0.8,
+      "default": 0.32
+    },
+    "delta_halt_threshold": {
+      "kind": "float_range",
+      "low": 0.02,
+      "high": 0.5,
+      "default": 0.14
+    },
+    "delta_nonconvergent_threshold": {
+      "kind": "float_range",
+      "low": 0.1,
+      "high": 0.9,
+      "default": 0.36
+    },
+    "conflict_mid_threshold": {
+      "kind": "float_range",
+      "low": 0.1,
+      "high": 0.7,
+      "default": 0.3
+    },
+    "conflict_high_threshold": {
+      "kind": "float_range",
+      "low": 0.35,
+      "high": 0.95,
+      "default": 0.62
+    },
+    "ood_energy_threshold": {
+      "kind": "float_range",
+      "low": 0.3,
+      "high": 0.98,
+      "default": 0.72
+    },
+    "bridge_prelude_anchor_weight": {
+      "kind": "float_range",
+      "low": 0.05,
+      "high": 0.75,
+      "default": 0.25
+    },
+    "norm_growth_cap": {
+      "kind": "float_range",
+      "low": 1.05,
+      "high": 2.0,
+      "default": 1.25
+    },
+    "prelude_coda_base_cost_units": {
+      "kind": "float_range",
+      "low": 0.2,
+      "high": 5.0,
+      "default": 1.0
+    },
+    "core_pass_full_cost_units": {
+      "kind": "float_range",
+      "low": 0.2,
+      "high": 5.0,
+      "default": 1.5
+    },
+    "host_memory_prefetch_cost_units": {
+      "kind": "float_range",
+      "low": 0.05,
+      "high": 2.0,
+      "default": 0.35
+    },
+    "harness_r0_cost_units": {
+      "kind": "float_range",
+      "low": 0.0,
+      "high": 2.0,
+      "default": 0.15
+    },
+    "harness_r1_cost_units": {
+      "kind": "float_range",
+      "low": 0.2,
+      "high": 5.0,
+      "default": 0.9
+    },
+    "harness_r2_cost_units": {
+      "kind": "float_range",
+      "low": 0.5,
+      "high": 10.0,
+      "default": 2.1
+    },
+    "harness_r3_cost_units": {
+      "kind": "float_range",
+      "low": 0.1,
+      "high": 4.0,
+      "default": 0.5
+    },
+    "total_compute_budget_units": {
+      "kind": "float_range",
+      "low": 2.0,
+      "high": 50.0,
+      "default": 12.0
+    },
+    "missing_capability_verify_threshold": {
+      "kind": "float_range",
+      "low": 0.1,
+      "high": 0.8,
+      "default": 0.28
+    },
+    "missing_capability_reconcile_threshold": {
+      "kind": "float_range",
+      "low": 0.3,
+      "high": 0.95,
+      "default": 0.58
+    },
+    "lineage_revisit_penalty_weight": {
+      "kind": "float_range",
+      "low": 0.0,
+      "high": 0.6,
+      "default": 0.25
+    },
+    "in_model_pass_confidence_gain_0_100": {
+      "kind": "float_range",
+      "low": 1.0,
+      "high": 20.0,
+      "default": 6.5
+    },
+    "harness_verify_confidence_gain_0_100": {
+      "kind": "float_range",
+      "low": 2.0,
+      "high": 25.0,
+      "default": 9.0
+    },
+    "harness_reconcile_confidence_gain_0_100": {
+      "kind": "float_range",
+      "low": 4.0,
+      "high": 35.0,
+      "default": 16.0
+    },
+    "conflict_contention_penalty_weight": {
+      "kind": "float_range",
+      "low": 0.1,
+      "high": 1.0,
+      "default": 0.55
+    },
+    "unreconciled_conflict_penalty_0_100": {
+      "kind": "float_range",
+      "low": 5.0,
+      "high": 45.0,
+      "default": 22.0
+    },
+    "expansion_step_increment": {
+      "kind": "integer_range",
+      "low": 1,
+      "high": 4,
+      "default": 2
+    }
+  },
+  "constraints": [
+    "r0_max_passes <= r1_max_passes",
+    "r1_max_passes <= r2_max_passes",
+    "r2_max_passes <= r3_max_passes",
+    "conflict_mid_threshold <= conflict_high_threshold",
+    "delta_halt_threshold <= delta_nonconvergent_threshold",
+    "missing_capability_verify_threshold <= missing_capability_reconcile_threshold"
+  ]
+}

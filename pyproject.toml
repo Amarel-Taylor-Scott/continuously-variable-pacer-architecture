@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "continuously-variable-pacer-architecture"
-version = "0.1.0"
-description = "Reference architecture, grid-governed controllers, and multi-axis evaluation contract for continuously variable PACER (model, harness, hybrid) and PIU-Bench."
+version = "0.2.0"
+description = "Reference architecture, Dual-PACER prelude-gated recurrence and 4-regime harness routers, and multi-axis evaluation contract for continuously variable PACER."
 readme = "README.md"
 requires-python = ">=3.10"
 license = {text = "MIT"}
