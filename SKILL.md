@@ -11,7 +11,7 @@ Use this skill when simulating, auditing, or extending continuously variable **P
 
 - Pure Python 3.10+ standard library only (`dataclasses`, `hashlib`, `itertools`, `json`, `math`, `pathlib`, `random`): zero third-party runtime dependencies and zero local model daemons.
 - Zero hardcoded magic numbers outside `{0, 1, -1, 0.0, 1.0}` across `src/`, mechanically enforced by `tests/test_conformance_gates.py`.
-- Continuous `0-100` analog confidence and epistemic contention calibration centered on `usable_confidence_floor_0_100 = 70.0`, retaining sub-floor episodes and explicit `R3` structured audit traces rather than collapsing trajectories into opaque binary switches.
+- A hand-set `0-100` score for confidence and contention, not checked against outcomes, centered on `usable_confidence_floor_0_100 = 70.0`, retaining sub-floor episodes and explicit `R3` structured audit traces rather than collapsing trajectories into opaque binary switches.
 
 ## Quickstart
 
